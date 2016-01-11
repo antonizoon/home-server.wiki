@@ -1,6 +1,7 @@
 **OpenSSH** is a suite of programs that make remote access to servers secure, encrypted, and simple. An SSH server runs on the remote machine, and an SSH client runs on the accessor.
 
-* **Secure Shell** - Allows Shell access to a remote machine.
+* **Secure Shell** `ssh` - Client for Shell access to a remote machine.
+* **Secure Shell Server** `sshd` - Server for remote Shell access to the current machine.
 * **sftp** - An FTP-style server to copy files between computers.
 
 ## Installation
