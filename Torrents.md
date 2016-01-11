@@ -39,3 +39,8 @@ If your ISP is deliberately slowing down, scanning, or blocking torrents, you ca
 Transmission generally prefers peers with encryption enabled, but you can require peers to have it. 
 
 > **Note:** This does not anonymize or hide your IP Address! If that is necessary, [you will need a good VPN](http://www.naspberrypi.com/openvpn.html) that allows torrents.
+
+## Sources
+
+* [Headless Deluge for Debian](https://docs.google.com/document/d/1cARrPUryp-X37QZy29hCMA3zVddDCg4NmBCIZEflel8/edit?pli=1)
+* [Lifehacker - Turn an Old Computer into a Networked Backup Streaming or Torrenting Machine with Ubuntu](http://lifehacker.com/5919558/turn-an-old-computer-into-a-networked-backup-streaming-or-torrenting-machine-with-ubuntu)
