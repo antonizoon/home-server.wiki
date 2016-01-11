@@ -12,8 +12,8 @@ Guides to configuring Debian home servers.
 
 * [[Port Forwarding]]
 * [[SSH]]
-  * [[SSH|SSH#SSH-Tunneling]]
-  * [[SSH|SSH#X11-Forwarding]]
+  * [[SSH Tunneling|SSH#SSH-Tunneling]]
+  * [[X11 Forwarding|SSH#X11-Forwarding]]
 * [[OpenVPN]]
 * [[Apache]]
   * [[WebDAV|Apache#WebDAV]]
