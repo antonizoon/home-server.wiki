@@ -23,6 +23,16 @@ Configure SSH by editing the SSH config file:
 
 * [Ubuntu - SSH/OpenSSH/Configuring](https://help.ubuntu.com/community/SSH/OpenSSH/Configuring)
 
+## SFTP
+
+The SSH server provides a secure, easy-to-use alternative to FTP transfer. Just install SSH, and the server works out of the box, through the SSH port.
+
+Then, on [a FTP Client such as Filezilla](https://it.unh.edu/sftp/filezilla.html), just set SFTP and connect, and you're done.
+
+Of course, since encrypted data is sent a bit slower, good ol' FTP connection might be worth the trouble for unclassified files. Or you can try [Barracuda Drive WebDAV.](https://barracudadrive.com/RaspberryPi.lsp)
+
+* [Raspberry Pi Documentation - SFTP](http://www.raspberrypi.org/documentation/remote-access/ssh/sftp.md)
+
 ## SSH Tunneling
 
 SSH Tunneling makes it possible to use your home network as a secure proxy server. 
