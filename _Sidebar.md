@@ -30,7 +30,9 @@ Guides to configuring Debian home servers.
 ### Services
 
 * [[Torrents]] - Torrent Servers
-* [[Quassel]] - IRC Server
+* [[IRC Bouncer]] - IRC Bouncers are critical to idling on IRC servers and receiving private messages.
+  * [[Quassel|IRC Bouncer#Quassel]] - Effective, elegant, and powerful IRC client for multiple platforms, including Android.
+  * [[ZNC|IRC Bouncer#ZNC]] - Great for Palaver (iOS).
 
 ### Storage
 
