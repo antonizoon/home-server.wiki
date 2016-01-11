@@ -1,0 +1,1 @@
+Due to the many variations in router software, port forwarding is different for each router, therefore we recommend you use [http://portforward.com/](portforward.com) to help port forward your router.
