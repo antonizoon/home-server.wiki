@@ -9,10 +9,13 @@ Guides to configuring Debian home servers.
 * [[Crunchbang]] - Desktop Debian, with BunsenLabs and CB++. God Save the Crunch.
   * [[Disable Lid Suspend]] - Don't suspend when the laptop lid is down.
 
-### Remote Access
+### Network Configuration
 
 * [[Port Forwarding]] - To remotely access a server on the open internet, you must port forward the services.
 * [[Static IP]] - You should set a static IP for a server within the router DHCP subnet.
+
+### Remote Access
+
 * [[SSH]]
   * [[SFTP|SSH#SFTP]]
   * [[SSH Tunneling|SSH#SSH-Tunneling]]
@@ -32,4 +35,5 @@ Guides to configuring Debian home servers.
 ### Storage
 
 * [[fstab]] - Automount partitions at boot.
+* [[Bind Mount Directories]]
 * [[NAS]] - Build a Network Attached Storage array.
