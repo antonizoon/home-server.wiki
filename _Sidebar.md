@@ -10,7 +10,8 @@ Guides to configuring Debian home servers.
 
 ### Remote Access
 
-* [[Port Forwarding]]
+* [[Port Forwarding]] - To remotely access a server on the open internet, you must port forward the services.
+* [[Static IP]] - You should set a static IP for a server within the router DHCP subnet.
 * [[SSH]]
   * [[SSH Tunneling|SSH#SSH-Tunneling]]
   * [[X11 Forwarding|SSH#X11-Forwarding]]
