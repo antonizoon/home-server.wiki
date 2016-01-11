@@ -8,6 +8,7 @@ Guides to configuring Debian home servers.
 * [[Debian Netinstall]] - Barebones system with only what you need.
 * [[Crunchbang]] - Desktop Debian, with BunsenLabs and CB++. God Save the Crunch.
   * [[Disable Lid Suspend]] - Don't suspend when the laptop lid is down.
+* [[CentOS]] - What if Red Hat Linux was free?
 
 ### Network Configuration
 
