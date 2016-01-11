@@ -34,6 +34,8 @@ Guides to configuring Debian home servers.
 
 ### Storage
 
-* [[fstab]] - Automount partitions at boot.
+* [[Partitioning]] - How to arrange the partitions.
+  * [[LVM]] - Alternatively, Logical Volume Management allows partitions to be expanded or resized at will.
+  * [[fstab]] - Automount partitions at boot.
 * [[Bind Mount Directories]]
 * [[NAS]] - Build a Network Attached Storage array.
