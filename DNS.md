@@ -43,9 +43,17 @@ run_daemon="true"
 ```
 
 1. Ensure that the configuration is working: 
+
         sudo ddclient -daemon=0 -debug -verbose -noquiet
+
 2. Start the `ddclient` service.
+
         sudo systemctl restart ddclient
+
 3. Check whether the `ddclient` service worked. If not, edit ddclient.
+
         sudo systemctl status ddclient
-4. Enable the `ddclient`
+
+4. Enable the `ddclient` service at boot:
+
+        sudo systemctl enable ddclient
