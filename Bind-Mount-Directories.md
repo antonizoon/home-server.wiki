@@ -4,20 +4,20 @@ For example, let's say that you want to link a folder on the external USB hard d
 
 1. First, create the source folder on the external hard drive:
 
-    sudo mkdir /media/usbdisk/ftp
+        sudo mkdir /media/usbdisk/ftp
 
 2. Next, (if necessary), create the destination folder on the system:
 
-    sudo mkdir /var/ftp/pub
+        sudo mkdir /var/ftp/pub
 
 3. After that, (if necessary) give the target user permissions over this specific directory. In this example, the target user is `ftp`, in group `ftp`. If you don't need to run programs from this folder, use `644`. If you do, use `755`.
 
-    sudo chown ftp:ftp /media/usbdisk
-    sudo chmod 644 /media/usbdisk
+        sudo chown ftp:ftp /media/usbdisk
+        sudo chmod 644 /media/usbdisk
 
 3. Finally, add this bind mount entry to the `/etc/fstab`, so it will be mounted on boot every time.
 
-    /media/usbdisk/ftp           /var/ftp/pub                 none    bind    0 0
+        /media/usbdisk/ftp           /var/ftp/pub                 none    bind    0 0
 
 * Source: [Backdrift - How to use Bind-Mounts in Linux](http://backdrift.org/how-to-use-bind-mounts-in-linux)
 * Source: [Ducea - Allowing FTP Access to files outside the home directory chroot](http://www.ducea.com/2006/07/27/allowing-ftp-access-to-files-outside-the-home-directory-chroot/)
