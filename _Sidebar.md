@@ -57,4 +57,9 @@ Always thoroughly test your dedicated server before you use it.
 * [[Speed Test]] - Test connection speeds and peering worldwide, as well as read/write speeds.
 * [[Stress Test]] - Test the overall performance of the computer.
 
-### Accounts
+### Account Management
+
+* Handling Admin Privileges
+  * [[King in the Mountain]] - Create an emergency root account with a special SSH key put in a safe place.
+  * [[Sudo]] - Give certain trusted users administrative (root) privileges, which are revokable.
+    * [[Passwordless Sudo]] - If you have SSH keys anyway, why type a second password?.
