@@ -21,7 +21,6 @@ On a Hetzner (DC 11) server:
 ```
 Output of `bench.sh` by FreeVPS.us
 
-```
 System Info
 -----------
 Processor       : Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz
