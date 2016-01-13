@@ -1,0 +1,1 @@
+use memtest86++ at boot (included on most linux distro livecds)
