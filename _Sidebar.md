@@ -42,3 +42,19 @@ Guides to configuring Debian home servers.
   * [[fstab]] - Automount partitions at boot.
 * [[Bind Mount Directories]]
 * [[NAS]] - Build a Network Attached Storage array.
+
+Dedicated Server
+----------------
+
+Guides for configuring and setting up a true dedicated server/VPS.
+
+### Testing
+
+Always thoroughly test your dedicated server before you use it.
+
+* [[Memtest]] - Test the sanity of your memory (especially non-ECC)
+* [[Hard Drive Test]] - Test the reliability of your hard drives.
+* [[Speed Test]] - Test connection speeds and peering worldwide, as well as read/write speeds.
+* [[Stress Test]] - Test the overall performance of the computer.
+
+### Accounts
