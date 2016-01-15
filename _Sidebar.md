@@ -46,7 +46,7 @@ Guides to configuring Debian home servers.
 Dedicated Server
 ----------------
 
-Guides for configuring and setting up a true dedicated server/VPS.
+Guides for configuring and setting up a true CentOS dedicated server/VPS.
 
 ### Testing
 
@@ -56,6 +56,10 @@ Always thoroughly test your dedicated server before you use it.
 * [[Hard Drive Test]] - Test the reliability of your hard drives.
 * [[Speed Test]] - Test connection speeds and peering worldwide, as well as read/write speeds.
 * [[Stress Test]] - Test the overall performance of the computer.
+
+### Networking
+
+* [[Hostname]] - The hostname is related to your server's primary domain.
 
 ### Account Management
 
