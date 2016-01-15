@@ -83,4 +83,5 @@ I usually do SSH X11 Forwarding to access the local network's router administrat
 
 If your server is behind a NAT and you are unable to port forward it (such as in college, or anywhere where there is no administrative access to the router), you can build a reverse SSH tunnel to administer the server instead.
 
-[Mark Sanborn - Bypass Firewall and NAT with Reverse SSH Tunnel](https://www.marksanborn.net/howto/bypass-firewall-and-nat-with-reverse-ssh-tunnel/)
+* [Mark Sanborn - Bypass Firewall and NAT with Reverse SSH Tunnel](https://www.marksanborn.net/howto/bypass-firewall-and-nat-with-reverse-ssh-tunnel/)
+* [AskUbuntu - SSH without opening the ports](http://askubuntu.com/questions/15716/ssh-without-opening-the-ports)
