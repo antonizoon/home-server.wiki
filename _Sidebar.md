@@ -34,6 +34,7 @@ Guides to configuring Debian home servers.
 * [[IRC Bouncer]] - IRC Bouncers are critical to idling on IRC servers and receiving private messages.
   * [[Quassel|IRC Bouncer#Quassel]] - Effective, elegant, and powerful IRC client for multiple platforms, including Android.
   * [[ZNC|IRC Bouncer#ZNC]] - Great for Palaver (iOS).
+* [[Web Server]] - Which web server is right for you?
 
 ### Storage
 
