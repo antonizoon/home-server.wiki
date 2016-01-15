@@ -78,3 +78,9 @@ You can now send a command to run any X11 application and it will appear on your
 I usually do SSH X11 Forwarding to access the local network's router administration console, which is not accessible to the public internet. However, this can be horrifically slow if you are far away from the router, so SSH Tunneling is strongly recommended instead.
 
 * [ITG Indiana - Configuring OpenSSH with X11 Support](http://itg.chem.indiana.edu/inc/wiki/software/openssh/200.html)
+
+## Reverse SSH Tunneling
+
+If your server is behind a NAT and you are unable to port forward it (such as in college, or anywhere where there is no administrative access to the router), you can build a reverse SSH tunnel to administer the server instead.
+
+[Mark Sanborn - Bypass Firewall and NAT with Reverse SSH Tunnel](https://www.marksanborn.net/howto/bypass-firewall-and-nat-with-reverse-ssh-tunnel/)
