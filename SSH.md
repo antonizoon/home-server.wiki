@@ -85,3 +85,13 @@ If your server is behind a NAT and you are unable to port forward it (such as in
 
 * [Mark Sanborn - Bypass Firewall and NAT with Reverse SSH Tunnel](https://www.marksanborn.net/howto/bypass-firewall-and-nat-with-reverse-ssh-tunnel/)
 * [AskUbuntu - SSH without opening the ports](http://askubuntu.com/questions/15716/ssh-without-opening-the-ports)
+
+## Port Knocking
+
+Leaving an SSH server out in the open can be problematic, One method sysadmins use to obscure the SSH port is to change it to something that isn't 22. But security through obscurity is no security at all.
+
+A better solution is to require the user to provide a secret "knock": meaning, a procedure, such as sending packets to certain ports within 4 seconds. This way, an ordinary SSH client trying to ping port 22 would not even know that the service existed there. 
+
+The major downside is that SSH clients that do not support this procedure, such as mobile clients and PuTTY, will not work anymore.
+
+https://www.marksanborn.net/linux/add-port-knocking-to-ssh-for-extra-security/
