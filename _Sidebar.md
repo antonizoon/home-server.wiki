@@ -21,6 +21,7 @@ Guides to configuring Debian home servers.
   * [[SFTP|SSH#SFTP]]
   * [[SSH Tunneling|SSH#SSH-Tunneling]]
   * [[X11 Forwarding|SSH#X11-Forwarding]]
+  * [[Reverse SSH Tunneling|SSH#Reverse-SSH-Tunneling]]
 * [[OpenVPN]]
 * [[WebDAV]]
 * [[FTP]]
