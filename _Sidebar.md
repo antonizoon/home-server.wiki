@@ -18,10 +18,10 @@ Guides to configuring Debian home servers.
 ### Remote Access
 
 * [[SSH]]
-  * [[SFTP|SSH#SFTP]]
-  * [[SSH Tunneling|SSH#SSH-Tunneling]]
-  * [[X11 Forwarding|SSH#X11-Forwarding]]
-  * [[Reverse SSH Tunneling|SSH#Reverse-SSH-Tunneling]]
+  * [[SFTP|SSH#sftp]]
+  * [[SSH Tunneling|SSH#ssh-tunneling]]
+  * [[X11 Forwarding|SSH#x11-forwarding]]
+  * [[Reverse SSH Tunneling|SSH#reverse-ssh-tunneling]]
 * [[OpenVPN]]
 * [[WebDAV]]
 * [[FTP]]
