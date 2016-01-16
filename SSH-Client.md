@@ -2,7 +2,7 @@
 
 [This video should explain what you need to know.](https://www.youtube.com/watch?v=1wQ8wQfa7lw)
 
-The `passwords.txt` file contain your user password.
+https://my.bluehost.com/cgi/help/putty
 
 ### Convert to ppk Format
 
