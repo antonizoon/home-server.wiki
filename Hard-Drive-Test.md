@@ -23,3 +23,11 @@ Run a longer SMART test to gauge the health of the drive.
 ```
 smartctl -t log /dev/sda
 ```
+
+## Understanding SMART Reports
+
+* **Reallocated Sector Count** - bad sectors in the past; this might have caused problems in the past but does not have to; drives replace weak sectors as a precaution which may never have caused any problems.
+* **Current Pending Sector** - THE MOST DANGEROUS smart attribute; this should ALWAYS BE ZERO or you have severe problems! This can be either weak electric charge with insufficient ECC correction ability -OR- it can be physical damage. Writing to this sector will solve the problem; if there was physical damage it will be realloacted by a reserve sector and the Reallocated Sector Count raw value will increase.
+* **UDMA CRC Error Count** - cabling errors; if this is higher than 1000 and increasing you have severe cabling problems; under 100 does not need to trigger any alarm. Technically this means the receiving end did receive a corrupted version of the data that was sent by the transmitter; the corruption was detected by CRC which means the data is NOT accepted and the request will be sent again. Unless you see very high values or it keeps increasing steadily, this usually is not a big issue. 
+
+http://arstechnica.com/civis/viewtopic.php?p=22062211&sid=41cfea9f73fdbbebbef617f056ad17ae#p22062211
