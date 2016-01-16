@@ -17,7 +17,7 @@ http://ubuntuserverguide.com/2014/01/how-to-test-internet-connection-speed-using
 Use `bench.sh` from Freevps.us to test network connection speeds to various major hosting providers around the world. This will help you determine which areas have the best peering, and where to put your US reverse proxy.
 
 ```
-wget freevps.us/downloads/bench.sh -o - -o /dev/null|bash
+wget freevps.us/downloads/bench.sh -O - -o /dev/null|bash
 ```
 
 ### Example Output 
