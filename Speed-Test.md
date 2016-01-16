@@ -6,6 +6,12 @@ Just as in the real world, actual physical locations may not matter as much as t
 
 Bad peering will cause more hops to occur between providers, reducing speed and reliability. This must be factored into your choice of provider.
 
+## Ideal Connection Speed Test
+
+To test your connection's maximum speed under the most ideal conditions, use Ookla's Speedtest from the command line.
+
+http://ubuntuserverguide.com/2014/01/how-to-test-internet-connection-speed-using-speedtest-cli-on-ubuntu-server.html
+
 ## Freevps.us Bench.sh
 
 Use `bench.sh` from Freevps.us to test network connection speeds to various major hosting providers around the world. This will help you determine which areas have the best peering, and where to put your US reverse proxy.
