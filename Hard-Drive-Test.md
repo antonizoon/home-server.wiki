@@ -47,6 +47,9 @@ What you must do depends on whether you have important data on the drive or not:
 
 If you don't have any data you need to recover, you can zero out the entire drive. When the bad sectors are written to, the hard drive controller will automatically disable those sectors, remap them to spare sectors, and move on (these are represented in the Reallocated Sector Count).
 
+* Windows - use Western Digital's zero out system.
+* Linux - [Stackexchange - Zero Out bad blocks](http://unix.stackexchange.com/a/25916)
+
 Once you're finished, run a SMART test again. There should be no more Current Pending Sectors, and more Reallocated Sector Counts. You should still be very cautious of using this drive, as bad sectors may spread.
 
 ---
