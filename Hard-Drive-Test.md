@@ -45,10 +45,11 @@ What you must do depends on whether you have important data on the drive or not:
 * **Nothing of Value was Lost** - Back up any data you need _to another hard drive_.
   * Make sure you grab absolutely everything that may be necessary, we will wipe the drive in the next step.
 
-If you don't have any data you need to recover, you can zero out the entire drive. When the bad sectors are written to, the hard drive controller will automatically disable those sectors and move on (these are represented in the Reallocated Sector Count).
+If you don't have any data you need to recover, you can zero out the entire drive. When the bad sectors are written to, the hard drive controller will automatically disable those sectors, remap them to spare sectors, and move on (these are represented in the Reallocated Sector Count).
 
 Once you're finished, run a SMART test again. There should be no more Current Pending Sectors, and more Reallocated Sector Counts. You should still be very cautious of using this drive, as bad sectors may spread.
 
 ---
 
+* [Superuser - How to force a remap of sectors reported in SMART: Current Pending Sector](http://superuser.com/questions/384095/how-to-force-a-remap-of-sectors-reported-in-s-m-a-r-t-c5-current-pending-sector)
 * [Overclock.net - Fixing a Current Pending Sector Count](http://www.overclock.net/t/1341922/fixing-a-current-pending-sector-count)
