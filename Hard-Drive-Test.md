@@ -49,6 +49,7 @@ If you don't have any data you need to recover, you can zero out the entire driv
 
 * Windows - use Western Digital's zero out system.
 * Linux - [Stackexchange - Zero Out bad blocks](http://unix.stackexchange.com/a/25916)
+  * Use `hdparm` to figure out block size: `sudo hdparm -I /dev/sdb | grep -i physical`
   * [badblocks read/write test](https://wiki.archlinux.org/index.php/badblocks#Testing_for_Bad_Sectors)
 
 Once you're finished, run a SMART test again. There should be no more Current Pending Sectors, and more Reallocated Sector Counts. You should still be very cautious of using this drive, as bad sectors may spread.
