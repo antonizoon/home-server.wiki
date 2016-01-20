@@ -64,6 +64,10 @@ Always thoroughly test your dedicated server before you use it.
 
 * [[Hostname]] - The hostname is related to your server's primary domain.
 
+### Services
+
+* [[Web Server]] - A production dedicated server has a  more complex web server design.
+
 ### Account Management
 
 * Handling Admin Privileges
