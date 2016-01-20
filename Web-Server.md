@@ -25,7 +25,7 @@ Finally, start nginx.
 sudo systemctl start nginx
 ```
 
-If you have a firewall active (which you should), enable HTTP and HTTPS access. Here's how for [[FirewallD|Firewall#firewalld]:
+If you have a firewall active (which you should), enable HTTP and HTTPS access. Here's how for [[FirewallD|Firewall#firewalld]]:
 
 ```
 sudo firewall-cmd --permanent --zone=public --add-service=http 
