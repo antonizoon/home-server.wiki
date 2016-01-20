@@ -12,7 +12,7 @@ sudo systemctl start firewalld
 sudo systemctl enable firewalld
 ```
 
-We will use the `public` zone as our foremost and only zone, since this is a server and we are firewalling against the whole internet.
+We will use the `public` zone as our foremost and only zone, since we are using a server with only one network interface, `eth0`, and we are firewalling against the whole internet.
 
 The first step is to enable the SSH service, since you probably want to retain the ability to connect remotely.
 
