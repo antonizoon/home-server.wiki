@@ -63,6 +63,7 @@ Always thoroughly test your dedicated server before you use it.
 ### Networking
 
 * [[Hostname]] - The hostname is related to your server's primary domain.
+* [[Firewalls]] - Easy firewalls with FirewallD.
 
 ### Services
 
