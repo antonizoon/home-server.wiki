@@ -6,6 +6,18 @@ An _IRC Bouncer_ is necessary to idle on an IRC server and receive private messa
 
 > Quassel IRC is a modern, cross-platform, distributed IRC client, meaning that one (or multiple) client(s) can attach to and detach from a central core.
 
+### Installation
+
+* [Highon.Coffee - How to install Quassel on Ubuntu](https://highon.coffee/blog/howto-install-quassel-ubuntu/)
+
+### Add user account through command line:
+
+Run the following command, and you can set up a user that can be used through quasselcore remotely:
+
+```
+sudo quasselcore --configdir=/var/lib/quassel --add-user
+```
+
 ### Sources
 
 * [Arch Linux Wiki - Quassel](https://wiki.archlinux.org/index.php/Quassel)
