@@ -40,6 +40,15 @@ Transmission generally prefers peers with encryption enabled, but you can requir
 
 > **Note:** This does not anonymize or hide your IP Address! If that is necessary, [you will need a good VPN](http://www.naspberrypi.com/openvpn.html) that allows torrents.
 
+## Transmission
+
+### Creating Torrents with Transmission-cli
+
+Sometimes you will need to send large files from a server. However, this is no small feat without a graphical interface.
+
+* [Debian Wiki - Transmission](https://wiki.debian.org/BitTorrent/Transmission)
+* [How to Create and Seed Torrent using Ubuntu Transmission](https://evpo.wordpress.com/2015/01/11/how-to-create-seed-torrent-ubuntu-transmission/)
+
 ## Sources
 
 * [Headless Deluge for Debian](https://docs.google.com/document/d/1cARrPUryp-X37QZy29hCMA3zVddDCg4NmBCIZEflel8/edit?pli=1)
