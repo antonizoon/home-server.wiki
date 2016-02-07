@@ -46,10 +46,14 @@ Transmission generally prefers peers with encryption enabled, but you can requir
 
 Sometimes you will need to send large files from a server. However, this is no small feat without a graphical interface.
 
-Key to this method is using the transmission daemon. Remember, to use it with Transmission-remote you need the username and password given using the option `-n`. Here's the command with the default username and password:
+Key to this method is using the transmission daemon. Remember, to use it with Transmission-remote you need the username and password given using the option `-n`. Here's a script that will set you up (using the default password):
 
 ```
-transmission-remote -n transmission:transmission -l
+#!/bin/bash
+TRANSDIR=/var/lib/transmission-daemon
+cp -p $1 $TRANSDIR/downloads/
+transmission-create $TRANSDIR/downloads/$1 -t udp://tracker.openbittorrent.com:80 -o $HOME/$1.torrent
+transmission-remote -n transmission:transmission --add $HOME/$1.torrent
 ```
 
 * [Debian Wiki - Transmission](https://wiki.debian.org/BitTorrent/Transmission)
