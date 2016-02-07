@@ -46,7 +46,11 @@ Transmission generally prefers peers with encryption enabled, but you can requir
 
 Sometimes you will need to send large files from a server. However, this is no small feat without a graphical interface.
 
-Key to this method is using the transmission daemon. Remember, to use it with Transmission-remote you need the username and password given using the option `-n`.
+Key to this method is using the transmission daemon. Remember, to use it with Transmission-remote you need the username and password given using the option `-n`. Here's the command with the default username and password:
+
+```
+transmission-remote -n transmission:transmission -l
+```
 
 * [Debian Wiki - Transmission](https://wiki.debian.org/BitTorrent/Transmission)
 * [How to Create and Seed Torrent using Ubuntu Transmission](https://evpo.wordpress.com/2015/01/11/how-to-create-seed-torrent-ubuntu-transmission/)
