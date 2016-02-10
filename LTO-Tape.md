@@ -1,0 +1,133 @@
+Tapes are dirt cheap, but the tapes are expensive and require SAS... Thankfully, there are always server blades at Lion Surplus, so check those for LTO drives. 
+
+Maybe the reason I didn't see any at Lion Surplus was because I wasn't examining the blades all that much. And in fact, I could be missing the blades that are actually giant tape libraries: as would be standard. If I see one of those blades, I should attempt to use my largest luggage to carry it over.
+
+Maybe I could partner up with the Penn State Library? Also, maybe I could make a wikibook detailing how it all works?
+
+Target LTO-4, which has 800GB/1.4TB Compression, and is $20 per tape.
+
+Also LTO-3 would work nicely.
+
+Notice that used drives may be problematic, since these are devices that see a lot of use and mechanical wear. Make sure to use an LTO cleaning tape (i found one for free).
+
+## Why use Tapes for Archival/Backup?
+
+You could take a hammer to a tape drive and rewind it on to a new tape. You'd lose what ever part got damaged but anything else would be salvageable.
+
+They survive drops and falls much better than 4TB hard drives. They're easy to send off site. LTO tapes are backwards compatible for 3 generations.
+
+There's a reason some very important stuff is backed up to Tape. I'll use 4 TB drives to back up archived movies. I'll use tapes to back up family photos.
+
+https://youtu.be/RIDa2EobXqo
+
+### Data Migration
+
+One aspect to watch out for is obseletion.
+
+It's not hard to fight obseletion. Here's how you do it:
+
+1. **Don't use proprietary software/standards.** Stick to `tar`, which have been around forever and won't stop being supported on Linux, or on LTO-5 and up, `LVDS`. This way, you know what format your tapes used and you can recover a piece even if they are sliced up (not ideal, but try that with a hard drive).
+2. **Migrate your old tapes if you're upgrading to a new Standard** -  You shouldn't be too worried about the coming of the next LTO standard. They have read backwards compatibility up to two generations back. In addition, an LTO tape one generation up can store 2 times the data, and 4 times for two generations up. Your old backups will just get smaller upon transfer.
+
+## Alternatives
+
+https://www.digitalrebellion.com/blog/posts/backup_options_for_filmmakers
+
+* Hard drives are out of the question, since there's been big issues 
+
+## LTO Types
+
+Note that all standards LTO-4 and lower must use tarballs for spitting data. No need to compress, it does hardware compression on it's own. LTO-5 and up supports "partitioning" and can utilize LTFS, an open backup format which is incredibly easy to work with.
+
+### Blu-ray
+
+The first step is to compare against the price of typical Blu-ray. It's not an exact comparison, but it's a good marker. While you do have to switch out disks and use DVDisaster using Blu-ray, that compares easily against the non-intuitiveness of tapes. Thus, to be practical, the tape price must beat the cost per gigabyte
+
+* $23 - Plexdisc 50 pack, 1,250GB, 1.84 cents per gigabyte, 54GB for $1, 46 cents per 25GB disc.
+
+### LTO-3
+
+The absolute minimum you should go for. It's 3.75 cents per gigabyte at $15, or [$1 for 22-45GB](http://www.amazon.com/HP-C7973A-Compressed-Transfer-Cartridge/dp/B0006N3ETK). That's actually not that cost effective against Blu-rays (LTO-4 would be much better value), but if the data is compressible you can fit more, at least the drives are significantly cheaper, and what you get is volume and longevity over burned Blu-Rays.
+
+I could in fact salvage one for Justin, get all the parts except for the drive (which he buys himself). Most importantly, a second PCIe to SCSI card from a Dell PowerEdge.
+
+* Examples
+  * https://www.youtube.com/watch?v=zmYq71gKDd8
+  * https://www.reddit.com/r/freenas/comments/30cbpd/any_one_else_backup_their_server_to_lto_tape/
+
+* [Configuration Guide for Linux](http://h10032.www1.hp.com/ctg/Manual/c04571431.pdf)
+* Parts - Rings up to about $50-70, depending on which items you already have.
+  * [Drive Comparison](http://www.ebay.com/gds/Top-5-LTO-3-Tape-Drives-/10000000177715643/g.html)
+  * $33 [HP StorageWorks 960](http://www.ebay.com/itm/410645-001-HP-StorageWorks-960-LC-UF6QC-HP-LTO-3-Ultrium-Tape-Drive/151663976187) - This drive is dirt cheap and uses SCSI (68-pin Internal).
+  * $30 - [LSI Logic PCI-E to SCSI Adapter](http://www.ebay.com/itm/HP-439946-001-LSI-Logic-LSI20320IE-PCIe-x4-U320-SCSI-HBA-Card-L3-01130-05D-/321861120942?hash=item4af06af3ae) - This is used to connect to the drive in question. If you want to be extra cheap, find a 2000s era computer and buy a PCI-X SCSI card for just $10.
+    * I'm going to need to find more of these at the scrapyard, they're so valuable. Find at least two more.
+* $10 [Internal SCSI Cable with built-in Terminator](http://www.ebay.com/itm/NEW-Dell-Precision-Workstation-360-370-68-Pin-SCSI-Cable-Assembly-J0957-0J0957-/381211649336) - If you're using an internal drive, this is what you need.
+* $10 [68pin to VHDCI SCSI cable](http://www.ebay.com/itm/Genuine-Dell-SCSI-68-PIN-TO-VHDCI-4m-Large-Cable-JJ003-0JJ003-/331567913512?hash=item4d32fcda28) - If you're lucky enough to have a drive equipped to work externally (with it's own terminator), this cable allows you to wire up the drive with the SCSI board to the small VHDCI port.
+  * $0 - Molex Power Supply - Use a good ol' PC Power supply to fire it up.
+
+### Other LTO Types
+
+* **LTO-4** - The best value when it comes to media, at 1.85 cents per gigabyte, and [$1 for 40-80GB.](https://www.tape4backup.com/lto-4-tapes.php) This handily beats Blu-ray. The drives are more expensive than LTO-3 at $200, but if you bid you might get lucky with $50-100. At least you're not scraping the bottom of the barrel.
+  * Think about it: you have double the storage at the same price as LTO-3, so it you would save $15 per tape. Weigh that against the cost of an LTO-4 drive.
+* **LTO-5** - [$1 for 75-150GB](https://www.tape4backup.com/lto-5-tapes.php) - At this point, the price of drives starts to climb up significantly, to $500. Whether that will pay for itself in a year is your challenge. Hopefully we can find it on a Dell PowerEdge blade, but don't push your luck.
+* **LTO-6** [Photographers and Moviemakers](https://library.creativecow.net/kobler_helmut/LTO6-Review/1) have been using external LTO drives for years. 
+
+## Connecting the LTO Drive
+
+Wiring up the drive will be a challenge. There aren't any reliable SCSI to expresscard adapters, and the SAS adapters are expensive. The best bet is to extract an HBA card from a Dell server blade, which I see all the time at Lion Surplus. But what exactly is that?
+
+http://www.smallersystems.com/blog/2014/03/bridging-expresscard-pcie-lto/
+
+### PCI to SAS Card
+
+Server techs actually use these cards to test out server tapes and drives on ordinary desktops before putting them in production. We can use this with an eGPU to make these drives work. Unfortunately, these seem to be [incredibly expensive when brand new.](http://www.pc-pitstop.com/sas_controllers/) But maybe I can find one on a scrap server?
+
+Lucky me, because SAS is a common component on Dell PowerEdge servers.
+
+http://pages.ebay.com/link/?nav=item.view&id=261957356796&alt=web
+
+### PCI to SCSI
+
+Next component to look for is a PCIe to SCSI card. This is necessary for legacy LTO-3 or LTO-4 drives, though SAS is preferable. I've found it, a PCI-E card, equipped on a Dell PowerEdge.
+
+http://pages.ebay.com/link/?nav=item.view&id=201396887024&alt=web
+
+It looks like this person has put together a setup involving [that same SCSI to PCIe card, a cable, an SCSI Terminator, and an external HP Ultrium 960.](http://www.ebay.com/itm/HP-Ultrium-960-LTO3-External-Tape-Drive-Q1539B-w-LSI20320IE-Cables-New-Tape-/271981729786)
+
+Another option is Cardbus to SCSI. This can be put into a ThinkPad. $20. Though I doubt it can push 80GB/s.
+
+http://pages.ebay.com/link/?nav=item.view&id=301725617647&alt=web
+
+Now that I have the SCSI adapter card, I can use an LTO3 SCSI drive.
+
+http://www.ebay.com/itm/ORIGINAL-IBM-95P2012-LTO3-LTO-3-ULTRIUM-TAPE-DRIVE-23R4762-TESTED-/281792837561?hash=item419c2977b9
+
+http://www.ebay.com/itm/HP-StorageWorks-Ultrium-960-LTO-3-SCSI-Tape-Drive-Q1538A-Q1538-69201-378463-001/381365302764
+
+### Quantum Fiber Channel Card
+
+Actually, one of the items I bought from the Scrapyard might be a compatible HBA card. This would work for this LTO-4 drive. Unfortunately, it is PCI-X, which would require me to buy another eGPU sub card that I don't even know if it would work.
+
+http://www.ebay.com/itm/HP-Ultrium-1840-FC-LTO-4-Tape-Drive-Module-447791-001-LC-UFBQC-HP-Rev-L-/181777366452?hash=item2a52c67db4
+
+Or would it? Looks like my fiber channel card has only one lane, and two may be required... Or is that actually a SCSI-style passthrough? Look for a two lane fiber channel card at Lion Surplus.
+
+This one has a protector stuffed into the right-side slot. Does that mean only one lane is needed?
+
+http://www.ebay.com/itm/HP-StorageTek-Ultrium-LTO-3-Tape-Drive-BRSLA-0402-DC-3148285-3-PD078-20600-/291166354000?hash=item43caddfa50
+
+## Running the LTO Drive
+
+### PCI-E to Expresscard Slot (from eGPU)
+
+I could use the eGPU's PCI-E slot to plug in the SCSI Card, so I can work with it from my laptops.
+
+### Silicon Mechanics Server 
+
+The best way is to get a mini SATA server to run the tape library. This little blade server is the ideal system 
+
+Upgrades will be duly necessary:
+
+* **2TB Hard Drive** - The Hard Drive functions as the data cache, while the data is being written over.
+* **4Gigabit Fiber Channel HBA** - I already have one of these, and 
+  * LTO-5 Effect - It looks like LTO-5 will only saturate to 150mbps, so [4GB is more than enough.](http://www.veritas.com/community/forums/impact-lto-5-or-6-connected-4-gb-fc-port)
