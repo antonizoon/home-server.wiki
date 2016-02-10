@@ -45,6 +45,7 @@ Guides to configuring Debian home servers.
   * [[fstab]] - Automount partitions at boot.
 * [[Bind Mount Directories]]
 * [[NAS]] - Build a Network Attached Storage array.
+* [[LTO Tape]] - The holy grail of archival storage on the cheap.
 
 Dedicated Server
 ----------------
