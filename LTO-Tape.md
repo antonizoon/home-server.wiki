@@ -118,6 +118,8 @@ http://www.ebay.com/itm/HP-StorageTek-Ultrium-LTO-3-Tape-Drive-BRSLA-0402-DC-314
 
 ## Running the LTO Drive
 
+Impprt the comments from here: https://trello.com/c/O4YZf4vc/29-lto-tape-drives
+
 ### PCI-E to Expresscard Slot (from eGPU)
 
 I could use the eGPU's PCI-E slot to plug in the SCSI Card, so I can work with it from my laptops.
