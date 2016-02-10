@@ -1,4 +1,4 @@
-Tapes are dirt cheap, but the tapes are expensive and require SAS... Thankfully, there are always server blades at Lion Surplus, so check those for LTO drives. 
+Tapes are dirt cheap, but the tape drives are expensive and require SAS... Thankfully, there are always server blades at Lion Surplus, so check those for LTO drives. 
 
 Maybe the reason I didn't see any at Lion Surplus was because I wasn't examining the blades all that much. And in fact, I could be missing the blades that are actually giant tape libraries: as would be standard. If I see one of those blades, I should attempt to use my largest luggage to carry it over.
 
