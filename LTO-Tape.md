@@ -124,6 +124,12 @@ Impprt the comments from here: https://trello.com/c/O4YZf4vc/29-lto-tape-drives
 
 I could use the eGPU's PCI-E slot to plug in the SCSI Card, so I can work with it from my laptops.
 
+### 3Gb/s LSI PCI-e SAS HBA (non-RAID)
+
+The most cost effective way to get SAS ports on a desktop computer is to buy a non-RAID HBA. RAID is not necessary for the LTO drive (unless you are already running a RAID). 3Gb/s Non-RAID SAS cards can be usually found for around $10-20 used on eBay, as they are often found on old server blades from 2010-2012.
+
+LTO-4 and lower should work comfortably on 3Gb/s SAS. LTO-5 and above may require 6Gb/s SAS for better performance.
+
 ### Silicon Mechanics Server 
 
 The best way is to get a mini SATA server to run the tape library. This little blade server is the ideal system 
