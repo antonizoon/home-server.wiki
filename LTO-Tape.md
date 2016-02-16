@@ -236,6 +236,14 @@ Check the current status of the drive and the tape:
 # mt -f /dev/st0 status
 ```
 
+Now send a folder to the tape drive using tar:
+
+> **Tip:** We don't need to set software compression with tar, because the LTO drive will do hardware compression.
+
+```
+# tar -cf /dev/nst0 /path/to/dir
+```
+
 ### Sources
 
 * http://www.cyberciti.biz/faq/linux-tape-backup-with-mt-and-tar-command-howto/
