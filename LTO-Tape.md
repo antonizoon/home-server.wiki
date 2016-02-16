@@ -151,6 +151,43 @@ Usage
 sudo apt-get install mtx
 ```
 
+## mtx Tapeinfo
+
+We want to figure out specific information about the tape drive we're using, so let's run the following command to get a status report:
+
+```
+# tapeinfo -f /dev/nst0
+
+Product Type: Tape Drive
+Vendor ID: 'HP      '
+Product ID: 'Ultrium 3-SCSI  '
+Revision: 'G63W'
+Attached Changer API: No
+SerialNumber: 'HU1061001U'
+MinBlock: 1
+MaxBlock: 16777215
+SCSI ID: 3
+SCSI LUN: 0
+Ready: yes
+BufferedMode: yes
+Medium Type: Not Loaded
+Density Code: 0x44
+BlockSize: 0
+DataCompEnabled: yes
+DataCompCapable: yes
+DataDeCompEnabled: yes
+CompType: 0x1
+DeCompType: 0x1
+BOP: yes
+Block Position: 0
+Partition 0 Remaining Kbytes: 400308
+Partition 0 Size in Kbytes: 400308
+ActivePartition: 0
+EarlyWarningSize: 0
+NumPartitions: 0
+MaxPartitions: 0
+```
+
 ## `tar` and `mt`
 
 LTO-4 drives and lower only support classic UNIX tarballs. Yeah, you got that right: `tar` stands for Tape ARchive, and is a sequential archive format as a result.
