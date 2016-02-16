@@ -139,3 +139,57 @@ Upgrades will be duly necessary:
 * **2TB Hard Drive** - The Hard Drive functions as the data cache, while the data is being written over.
 * **4Gigabit Fiber Channel HBA** - I already have one of these, and 
   * LTO-5 Effect - It looks like LTO-5 will only saturate to 150mbps, so [4GB is more than enough.](http://www.veritas.com/community/forums/impact-lto-5-or-6-connected-4-gb-fc-port)
+
+Usage
+=====
+
+## Prequisities
+
+`tar` and `mt` come by default with all Linux systems. However, you may want the `mtx` packages to provide more detailed tapeinfo, and control robotic autochangers (if equipped).
+
+```
+sudo apt-get install mtx
+```
+
+## `tar` and `mt`
+
+LTO-4 drives and lower only support classic UNIX tarballs. Yeah, you got that right: `tar` stands for Tape ARchive, and is a sequential archive format as a result.
+
+You will also need the `mt` command to operate the drive, such as checking status or rewinding.
+
+### /dev/st0 and /dev/nst0
+
+> The major difference is after perform a task, /dev/st0 will rewind to begining of tape, but the /dev/nst0 won't. normally we use nst0 for daily backup(unchange tape), st0 for weekly/monthly backup (using single tape for each backup).
+
+### Operation
+
+> **Note:** Run all commands as root.
+
+Check the current status of the drive and the tape:
+
+```
+mt -f /dev/st0 status
+```
+
+Rewind the tape:
+
+```
+mt -f /dev/st0 rewind
+```
+
+
+
+### Sources
+
+* http://www.cyberciti.biz/faq/linux-tape-backup-with-mt-and-tar-command-howto/
+* http://www.linuxquestions.org/questions/linux-hardware-18/difference-between-dev-st0-and-dev-nst0-493760/
+
+## LTFS
+
+LTO-5 tapes and after support tape partitioning, with the open source LTFS filesystem. This makes the tape look like an ordinary filesystem, rather than tape archives back to back, making it easier to deal with.
+
+The flip side of this is that tape is still a sequential medium, so beware if you try to use it like a disk. Avoid random reads and just push and pull data sequentially.
+
+### Sources
+
+* https://www.cs.swarthmore.edu/~knerr/helps/lto5.html
