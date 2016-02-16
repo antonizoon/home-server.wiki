@@ -241,7 +241,7 @@ Now send a folder to the tape drive using tar:
 > **Tip:** We don't need to set software compression with tar, because the LTO drive will do hardware compression.
 
 ```
-# tar -cf /dev/nst0 /path/to/dir
+# tar -cvf /dev/nst0 /path/to/dir
 ```
 
 ### Sources
