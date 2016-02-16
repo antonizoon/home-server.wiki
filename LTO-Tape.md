@@ -248,3 +248,7 @@ The flip side of this is that tape is still a sequential medium, so beware if yo
 ### Sources
 
 * https://www.cs.swarthmore.edu/~knerr/helps/lto5.html
+
+## LTO Autoloaders using MTX
+
+http://surf.ml.seikei.ac.jp/~nakano/dump-restore/dump-restore-mini-HOWTO.en.html#ss2.2
