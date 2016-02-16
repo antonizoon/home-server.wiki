@@ -198,23 +198,41 @@ You will also need the `mt` command to operate the drive, such as checking statu
 
 > The major difference is after perform a task, /dev/st0 will rewind to begining of tape, but the /dev/nst0 won't. normally we use nst0 for daily backup(unchange tape), st0 for weekly/monthly backup (using single tape for each backup).
 
+### Hardware Compression
+
+The LTO Drives support very fast hardware compression algorithms, burned into the chips of the tape drive. This way, you don't have to compress your data before putting it in the drive, the drive will do it for you. You also don't have to decompress.
+
+Enable compression until drive is turned off:
+
+```
+# mt -f /dev/nst0 compression 1
+```
+
+Enable compression for all writes by default:
+
+```
+# mt -f /dev/nst0 defcompression 1
+```
+
+Note that only some kinds of data will compress well enough for 2:1 compression ratio (as they advertise to transform 400GB to 800GB). This includes text, logs, documents, etc. 
+
+Since images and video are already compressed, further compression is much less effective.
+
 ### Operation
 
 > **Note:** Run all commands as root.
 
-Check the current status of the drive and the tape:
-
-```
-mt -f /dev/st0 status
-```
-
 Rewind the tape:
 
 ```
-mt -f /dev/st0 rewind
+# mt -f /dev/st0 rewind
 ```
 
+Check the current status of the drive and the tape:
 
+```
+# mt -f /dev/st0 status
+```
 
 ### Sources
 
