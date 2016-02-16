@@ -202,6 +202,8 @@ You will also need the `mt` command to operate the drive, such as checking statu
 
 The LTO Drives support very fast hardware compression algorithms, burned into the chips of the tape drive. This way, you don't have to compress your data before putting it in the drive, the drive will do it for you. You also don't have to decompress.
 
+For the most part, the LTO drive has compression on by default, but if it is off for some reason, run the following commands to enable them.
+
 Enable compression until drive is turned off:
 
 ```
