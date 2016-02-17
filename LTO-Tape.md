@@ -147,8 +147,10 @@ Usage
 
 `tar` and `mt` come by default with all Linux systems. However, you will want the `mt-st` and `mtx` packages to provide more detailed tapeinfo, and control robotic autochangers (if equipped).
 
+We will also want `pv` to view progress, and `mbuffer` to buffer the data before pushing.
+
 ```
-sudo apt-get install mtx mt-st
+sudo apt-get install mtx mt-st pv mbuffer
 ```
 
 ## mtx Tapeinfo
@@ -232,6 +234,26 @@ Now send a folder to the tape drive using tar:
 ```
 # tar -cvf /dev/nst0 /path/to/dir
 ```
+
+### Buffered Writes
+
+Notice that writing tons of small files may cause "shoe shining", where not enough data is being pushed to fill the LTO drive's buffer, and the head has to stop or rewind the tape to wait. This can cause serious wear to both tape and drive.
+
+Instead, a better method is to buffer the tar to at least 4GB (8GB for LTO 4) before pushing (of course, this means you need that much free space). 
+
+We also want to make checksums of the tar to ensure that everything went well.
+
+Here's a good one-liner (check the source link for more info about what it does). First, go to the directory where you want to store the write logs. 
+
+Enter a name in `bkname="Backup1"`, enter folders/files in `tobk="/home /var/www"`.
+
+Finally, run the following command.
+
+```
+bkname="test"; tobk="*" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 4G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
+```
+
+* [Command Line Fu - Backup to LTO Tape with Progress, Checksums, and buffering](http://www.commandlinefu.com/commands/view/13582/backup-to-lto-tape-with-progress-checksums-and-buffering)
 
 ### Checking the contents of a tape
 
