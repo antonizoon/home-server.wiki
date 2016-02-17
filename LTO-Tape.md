@@ -20,6 +20,14 @@ There's a reason some very important stuff is backed up to Tape. I'll use 4 TB d
 
 https://youtu.be/RIDa2EobXqo
 
+### Is LTO Tape right for me?
+
+Notice that with each increasing LTO level, the minimum drive read speed increases as well. LTO-3 requires 40MB/s, while LTO-4 requires 100MB/s, and that's just uncompressed.
+
+Modern 2TB SATAII Hard drives with PCI-E backplanes should easily satisfy this requirement, so make sure you have a good desktop that can keep things running efficiently.
+
+You will also want lots of RAM during the push.
+
 ### Data Migration
 
 One aspect to watch out for is obseletion.
@@ -87,6 +95,8 @@ Lucky me, because SAS is a common component on Dell PowerEdge servers.
 http://pages.ebay.com/link/?nav=item.view&id=261957356796&alt=web
 
 ### PCI to SCSI
+
+> **Warning:** Some SCSI cards [don't work well with LTO drives](http://serverfault.com/questions/311319/slow-lto4-tape-drive), giving you a measly 10MB/s push rate, which causes shoe shining. Some have said that RAID cards don't mix with LTO drives (use non-RAID HBAs instead), which can be an issue as most SCSI HBAs are only available in PCI-X. Others have said that Adaptec cards cause trouble, so find LSI instead.
 
 Next component to look for is a PCIe to SCSI card. This is necessary for legacy LTO-3 or LTO-4 drives, though SAS is preferable. I've found it, a PCI-E card, equipped on a Dell PowerEdge.
 
