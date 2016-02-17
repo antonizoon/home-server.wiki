@@ -126,9 +126,13 @@ I could use the eGPU's PCI-E slot to plug in the SCSI Card, so I can work with i
 
 ### 3Gb/s LSI PCI-e SAS HBA (non-RAID)
 
-The most cost effective way to get SAS ports on a desktop computer is to buy a non-RAID HBA. RAID is not necessary for the LTO drive (unless you are already running a RAID). 3Gb/s Non-RAID SAS cards can be usually found for around $10-20 used on eBay, as they are often found on old server blades from 2010-2012.
+The most cost effective way to get SAS ports on a desktop computer is to buy a non-RAID HBA. RAID is not necessary for the LTO drive (unless you are already running a RAID). In fact, sometimes it can even be detrimental. 3Gb/s Non-RAID SAS cards can be usually found for around $10-20 used on eBay, as they are often found on old server blades from 2010-2012. 
+
+Notice that these SAS cards are cheap because they have a 2TB hard disk size limit, though that won't affect the LTO drive. Make the drive you attach is under that limit. A good choice would probably be the Hitachi 7K2000 2TB refurb drive, which goes for around $50.
 
 LTO-4 and lower should work comfortably on 3Gb/s SAS. LTO-5 and above may require 6Gb/s SAS for better performance.
+
+* [Lenovo Shop - Tandberg Data LTO-4 External Drive](http://shop.lenovo.com/ro/ro/itemdetails/0B33099/460/ABB0F4BA0CE14B2E9B8EFBA7F567C9F7) - Recommends a LSI SAS3081E.
 
 ### Silicon Mechanics Server 
 
