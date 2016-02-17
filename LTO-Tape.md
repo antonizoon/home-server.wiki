@@ -198,6 +198,60 @@ You will also need the `mt` command to operate the drive (our version provided b
 
 > The major difference is after perform a task, /dev/st0 will rewind to begining of tape, but the /dev/nst0 won't. normally we use nst0 for daily backup(unchange tape), st0 for weekly/monthly backup (using single tape for each backup).
 
+* Use `/dev/st0` if you only want to push a single directory to fill the entire tape (it rewinds upon completion).
+* Use `/dev/nst0` if you want to add multiple directories to the tape incrementally.
+
+> **Note:** The moment you use `/dev/st0`, when a command completes the system will automatically rewind it.
+
+### Operation
+
+> **Note:** Run all commands as root.
+
+Before loading a new tape (at least for an HP LTO3 Drive), you need to run the following to set up `mt-st`:
+
+```
+# mt -f /dev/nst0 stsetoptions scsi2logical
+```
+
+Rewind the tape:
+
+```
+# mt -f /dev/nst0 rewind
+```
+
+Figure out what block you are at:
+
+```
+# mt -f /dev/nst0 tell
+```
+
+Now send a folder to the tape drive using tar:
+
+> **Tip:** We don't need to set software compression with tar, because the LTO drive will do hardware compression.
+
+```
+# tar -cvf /dev/nst0 /path/to/dir
+```
+
+### Checking the contents of a tape
+
+You can then check what was written to the tape by rewinding, and then sequentially reading it off using tar.
+
+```
+# mt -f /dev/nst0 rewind
+# tar -xvf /dev/nst0 /path/to/dir
+```
+
+### Extracting the contents of a tape
+
+Rewind the tape to the beginning and extract everything off of it:
+
+```
+# cd ~/
+# mt -f /dev/nst0 rewind
+# tar -xf /dev/nst0 /path/to/dest/
+```
+
 ### Hardware Compression
 
 The LTO Drives support very fast hardware compression algorithms, burned into the chips of the tape drive. This way, you don't have to compress your data before putting it in the drive, the drive will do it for you. You also don't have to decompress.
@@ -220,38 +274,9 @@ Note that only some kinds of data will compress well enough for 2:1 compression 
 
 Since images and video are already compressed, further compression is much less effective.
 
-### Operation
-
-> **Note:** Run all commands as root.
-
-Before loading a new tape (at least for an HP LTO3 Drive), you need to run the following to set up `mt-st`:
-
-```
-# mt -f /dev/nst0 stsetoptions scsi2logical
-```
-
-Rewind the tape:
-
-```
-# mt -f /dev/st0 rewind
-```
-
-Check the current status of the drive and the tape:
-
-```
-# mt -f /dev/st0 status
-```
-
-Now send a folder to the tape drive using tar:
-
-> **Tip:** We don't need to set software compression with tar, because the LTO drive will do hardware compression.
-
-```
-# tar -cvf /dev/nst0 /path/to/dir
-```
-
 ### Sources
 
+* [Ubuntu Forums - mt-st HP LTO Input/Output Error](http://ubuntuforums.org/showthread.php?t=1437815)
 * http://www.cyberciti.biz/faq/linux-tape-backup-with-mt-and-tar-command-howto/
 * http://www.linuxquestions.org/questions/linux-hardware-18/difference-between-dev-st0-and-dev-nst0-493760/
 
