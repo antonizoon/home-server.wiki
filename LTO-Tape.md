@@ -145,10 +145,10 @@ Usage
 
 ## Prequisities
 
-`tar` and `mt` come by default with all Linux systems. However, you may want the `mtx` packages to provide more detailed tapeinfo, and control robotic autochangers (if equipped).
+`tar` and `mt` come by default with all Linux systems. However, you will want the `mt-st` and `mtx` packages to provide more detailed tapeinfo, and control robotic autochangers (if equipped).
 
 ```
-sudo apt-get install mtx
+sudo apt-get install mtx mt-st
 ```
 
 ## mtx Tapeinfo
@@ -192,7 +192,7 @@ MaxPartitions: 0
 
 LTO-4 drives and lower only support classic UNIX tarballs. Yeah, you got that right: `tar` stands for Tape ARchive, and is a sequential archive format as a result.
 
-You will also need the `mt` command to operate the drive, such as checking status or rewinding.
+You will also need the `mt` command to operate the drive (our version provided by the package `mt-st`), such as checking status or rewinding.
 
 ### /dev/st0 and /dev/nst0
 
@@ -223,6 +223,12 @@ Since images and video are already compressed, further compression is much less 
 ### Operation
 
 > **Note:** Run all commands as root.
+
+Before loading a new tape (at least for an HP LTO3 Drive), you need to run the following to set up `mt-st`:
+
+```
+# mt -f /dev/nst0 stsetoptions scsi2logical
+```
 
 Rewind the tape:
 
