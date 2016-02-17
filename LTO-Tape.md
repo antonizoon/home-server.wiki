@@ -227,7 +227,7 @@ Figure out what block you are at:
 
 Now send a folder to the tape drive using tar:
 
-> **Tip:** We don't need to set software compression with tar, because the LTO drive will do hardware compression.
+> **Tip:** We don't need to set software compression with tar, because the LTO drive will do hardware compression on its own.
 
 ```
 # tar -cvf /dev/nst0 /path/to/dir
@@ -242,13 +242,38 @@ You can then check what was written to the tape by rewinding, and then sequentia
 # tar -xvf /dev/nst0 /path/to/dir
 ```
 
-### Extracting the contents of a tape
+### Tape Record Navigation
 
-Rewind the tape to the beginning and extract everything off of it:
+> **Tip:** Always write down a sequential, numbered list of each record you've pushed to the tape (the plastic case usually has a notepad). That way you'll be able to figure out which record to access by index number.
+
+Once you have multiple records on the tape, you can navigate between them using the following commands:
+
+Forward 1 record:
 
 ```
-# cd ~/
-# mt -f /dev/nst0 rewind
+# mt -f /dev/nst0 fsf 1
+```
+
+Go to previous record:
+
+```
+# mt -f /dev/nst0 bsfm 1
+```
+
+Go to the last written byte of the tape:
+
+```
+# mt -f /dev/nst0 eod
+```
+
+> **Caution:** If you're appending a record to a previously written tape, make sure to wind to the last written byte of the tape (`eod`), or you will overwrite existing data.
+
+### Extracting the contents of a tape
+
+Now, using the previously mentioned `mt` navigation commands, wind to a record of your choice, and extract it to your hard drive.
+
+```
+# mt -f /dev/nst0 fsf 1
 # tar -xf /dev/nst0 /path/to/dest/
 ```
 
