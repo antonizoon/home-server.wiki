@@ -267,6 +267,8 @@ Finally, run the following command.
 bkname="test"; tobk="*" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 4G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
 ```
 
+> **Warning:** Mbuffer will take up 4GBs of RAM in the above example. If you only have exactly 4GBs of RAM, or not even enough, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
+
 * [Command Line Fu - Backup to LTO Tape with Progress, Checksums, and buffering](http://www.commandlinefu.com/commands/view/13582/backup-to-lto-tape-with-progress-checksums-and-buffering)
 
 ### Checking the contents of a tape
