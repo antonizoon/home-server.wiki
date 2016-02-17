@@ -270,6 +270,7 @@ bkname="test"; tobk="*" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar c
 > **Warning:** Mbuffer will take up 4GBs of RAM in the above example. If you only have exactly 4GBs of RAM, or not even enough, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
 
 * [Command Line Fu - Backup to LTO Tape with Progress, Checksums, and buffering](http://www.commandlinefu.com/commands/view/13582/backup-to-lto-tape-with-progress-checksums-and-buffering)
+* http://dampfnudel.blogspot.com/2007/10/tape-backups.html
 
 ### Checking the contents of a tape
 
@@ -316,6 +317,8 @@ Now, using the previously mentioned `mt` navigation commands, wind to a record o
 ```
 
 ### Hardware Compression
+
+> **Note:** If you're having performance problems relating to data throughput not reaching 40MB/s (for LTO-3), hardware compression doesn't help, as it could cause the throughput required to increase to 80MB/s at most.
 
 The LTO Drives support very fast hardware compression algorithms, burned into the chips of the tape drive. This way, you don't have to compress your data before putting it in the drive, the drive will do it for you. You also don't have to decompress.
 
