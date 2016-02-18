@@ -61,6 +61,10 @@ transmission-remote -n transmission:transmission --add $HOME/$1.torrent
 * [Debian Wiki - Transmission](https://wiki.debian.org/BitTorrent/Transmission)
 * [How to Create and Seed Torrent using Ubuntu Transmission](https://evpo.wordpress.com/2015/01/11/how-to-create-seed-torrent-ubuntu-transmission/)
 
+## Rutorrent
+
+http://www.filesharingguides.com/torrent-guide-install-rutorrent-seedbox-redhat-centos/
+
 ## Sources
 
 * [Headless Deluge for Debian](https://docs.google.com/document/d/1cARrPUryp-X37QZy29hCMA3zVddDCg4NmBCIZEflel8/edit?pli=1)
