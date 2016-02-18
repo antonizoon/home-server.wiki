@@ -73,6 +73,8 @@ Torrents are the most reliable way to transmit large amounts of data. All items 
 mktorrent -a tracker.ccc.de:80 -o my-really-long-novel.torrent my-really-long-novel.pdf
 ```
 
+You will want to use an open tracker to seed. http://coppersurfer.tk/
+
 https://www.maketecheasier.com/make-your-own-torrent/
 
 ## Sources
