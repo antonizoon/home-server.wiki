@@ -65,6 +65,16 @@ transmission-remote -n transmission:transmission --add $HOME/$1.torrent
 
 http://www.filesharingguides.com/torrent-guide-install-rutorrent-seedbox-redhat-centos/
 
+## Create and Share tons of data with Torrents
+
+Torrents are the most reliable way to transmit large amounts of data. All items are checksummed, you can stop and continue anytime and if there are a lot of people downloading, that simply increases the download speed.
+
+```
+mktorrent -a tracker.ccc.de:80 -o my-really-long-novel.torrent my-really-long-novel.pdf
+```
+
+https://www.maketecheasier.com/make-your-own-torrent/
+
 ## Sources
 
 * [Headless Deluge for Debian](https://docs.google.com/document/d/1cARrPUryp-X37QZy29hCMA3zVddDCg4NmBCIZEflel8/edit?pli=1)
