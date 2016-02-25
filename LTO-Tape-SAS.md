@@ -39,3 +39,12 @@ Notice that these SAS cards are cheap because they have a 2TB hard disk size lim
 LTO-4 and lower should work comfortably on 3Gb/s SAS. LTO-5 and above may require 6Gb/s SAS for better performance.
 
 * [Lenovo Shop - Tandberg Data LTO-4 External Drive](http://shop.lenovo.com/ro/ro/itemdetails/0B33099/460/ABB0F4BA0CE14B2E9B8EFBA7F567C9F7) - Recommends a LSI SAS3081E.
+
+## Usage in Linux
+
+### LSITools
+
+Configuration of the HBA may be necessary on linux using proprietary or open source tools
+
+* http://hwraid.le-vert.net/wiki/LSIFusionMPT
+* http://www.dzhang.com/blog/2013/03/22/where-to-get-download-lsiutil
