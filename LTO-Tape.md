@@ -203,15 +203,15 @@ We also want to make checksums of the tar to ensure that everything went well.
 
 Here's a good one-liner (check the source link for more info about what it does). First, go to the directory where you want to store the write logs. 
 
-Enter a name in `bkname="Backup1"`, enter folders/files in `tobk="/home /var/www"`.
-
-Finally, run the following command.
+In the following command, enter a name in `bkname="name-of-backup-YYYY-MM-DD"`, then enter folders/files in `tobk="/home /var/www"` Make sure that if your folder names contains spaces, use single quotes `'` within: `tobk="'/mnt/extdisk/Disc 7/ISOs' /var/log"`. Finally, run it as root.
 
 ```
-bkname="test"; tobk="*" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 2.5G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
+bkname="external-backup-items_2016-02-25"; tobk="/mnt/extdisk/Backup" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 3G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
 ```
 
-> **Warning:** Mbuffer will take up 4GBs of RAM in the above example. If you only have exactly 4GBs of RAM, or not even enough, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
+> **Tip:** If at all possible, have a primary hard drive where the OS can store the generated logs and programs (e.g. a small SSD), and keep your backup data on a separate hard drive. This way you can run this command from a directory on the primary hard drive, to reduce lag.
+  
+> **Warning:** Mbuffer will take up 3GBs of RAM in the above example. If you have less than 3GBs of RAM, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
 
 * [Command Line Fu - Backup to LTO Tape with Progress, Checksums, and buffering](http://www.commandlinefu.com/commands/view/13582/backup-to-lto-tape-with-progress-checksums-and-buffering)
 * http://dampfnudel.blogspot.com/2007/10/tape-backups.html
