@@ -46,6 +46,9 @@ Guides to configuring Debian home servers.
 * [[Bind Mount Directories]]
 * [[NAS]] - Build a Network Attached Storage array.
 * [[LTO Tape]] - The holy grail of archival storage on the cheap.
+  * [[LTO Tape SCSI]]
+  * [[LTO Tape FC]]
+  * [[LTO Tape SAS]]
 
 Dedicated Server
 ----------------
