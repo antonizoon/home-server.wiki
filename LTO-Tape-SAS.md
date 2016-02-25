@@ -42,6 +42,12 @@ LTO-4 and lower should work comfortably on 3Gb/s SAS. LTO-5 and above may requir
 
 ## Usage in Linux
 
+### sas2flash
+
+You can install a new LSI firmware using this tool.
+
+* SAS1068E Firmware - https://lime-technology.com/forum/index.php?topic=12767.0
+
 ### LSITools
 
 LSITool is the official configuration tool from LSI. You can use it to configure the HBA and install new firmwares.
@@ -50,3 +56,4 @@ Configuration of the HBA may be necessary on linux using proprietary or open sou
 
 * http://hwraid.le-vert.net/wiki/LSIFusionMPT
 * http://www.dzhang.com/blog/2013/03/22/where-to-get-download-lsiutil
+* https://www.thomas-krenn.com/de/wikiDE/images/4/44/Lsi_userguide_2006_20130528.pdf
