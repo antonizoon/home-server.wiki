@@ -44,6 +44,8 @@ LTO-4 and lower should work comfortably on 3Gb/s SAS. LTO-5 and above may requir
 
 ### LSITools
 
+LSITool is the official configuration tool from LSI. You can use it to configure the HBA and install new firmwares.
+
 Configuration of the HBA may be necessary on linux using proprietary or open source tools
 
 * http://hwraid.le-vert.net/wiki/LSIFusionMPT
