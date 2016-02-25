@@ -42,6 +42,15 @@ LTO-4 and lower should work comfortably on 3Gb/s SAS. LTO-5 and above may requir
 
 ## Usage in Linux
 
+### lsscsi
+
+Use lsscsi to detect all connected SCSI/SAS devices. Just grab from debian and go.
+
+```
+sudo apt-get install lsscsi
+sudo lsscsi
+```
+
 ### sas2flash
 
 You can install a new LSI firmware using this tool.
