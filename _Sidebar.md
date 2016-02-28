@@ -72,6 +72,8 @@ Always thoroughly test your dedicated server before you use it.
 ### Services
 
 * [[Web Server]] - A production dedicated server has a  more complex web server design.
+* [[Rsync Server]] - Rsync Servers are a reliable way of transmitting and syncing data across the internet, without resending what was already synced
+  * [Rsync with SELinux](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Managing_Confined_Services/sect-Managing_Confined_Services-rsync-Configuration_Examples.html)
 
 ### Account Management
 
