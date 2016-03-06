@@ -260,6 +260,16 @@ Now, using the previously mentioned `mt` navigation commands, wind to a record o
 # tar -xf /dev/nst0 /path/to/dest/
 ```
 
+### Ejecting the Tape
+
+> **Note:** We strongly recommend that the tape is ejected when it is not in use. Otherwise, dust may enter the cartridge. The drive will also have to wind the motor every hour or so, to keep the tape taut. The LTO Drive can run pretty darn fast, so it won't take much time to wind forward.
+
+Finally, when you are finished with the tape, rewind and eject it with the following command:
+
+```
+# mt -f /dev/st0 offline
+```
+
 ### Hardware Compression
 
 > **Note:** If you're having performance problems relating to data throughput not reaching 40MB/s (for LTO-3), hardware compression doesn't help, as it could cause the throughput required to increase to 80MB/s at most.
