@@ -209,6 +209,20 @@ In the following command, enter a name in `bkname="name-of-backup-YYYY-MM-DD"`, 
 bkname="external-backup-items_2016-02-25"; tobk="/mnt/extdisk/Backup" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 3G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
 ```
 
+Note that this will write a `tar` archive with a block size of `4096`, so don't forget it. Make sure to write this block size on your tape case, and append `-b 4096` to your future read tar commands:
+
+Here is a command to check the contents of the tape:
+
+```
+tar -b 4096 -tvf /dev/nst0
+```
+
+Here is a command to extract the data from the tape to a directory `/home/user/tapes/current-tape/`:
+
+```
+tar -b 4096 -xvf /dev/nst0 /home/user/tapes/current-tape/
+```
+
 > **Tip:** If at all possible, have a primary hard drive where the OS can store the generated logs and programs (e.g. a small SSD), and keep your backup data on a separate hard drive. This way you can run this command from a directory on the primary hard drive, to reduce lag.
   
 > **Warning:** Mbuffer will take up 3GBs of RAM in the above example. If you have less than 3GBs of RAM, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
