@@ -1,0 +1,1 @@
+https://wiki.archlinux.org/index.php/Disable_PC_speaker_beep#Globally
