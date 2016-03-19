@@ -7,7 +7,6 @@ Guides to configuring Debian home servers.
 
 * [[Debian Netinstall]] - Barebones system with only what you need.
 * [[Crunchbang]] - God Save the Crunch. Minimal Desktop Debian, with BunsenLabs and CB++.
-  * [[Disable Lid Suspend]] - Don't suspend when the laptop lid is down.
 * [[CentOS]] - What if Red Hat Linux was free?
 
 ### Network Configuration
@@ -49,6 +48,11 @@ Guides to configuring Debian home servers.
   * [[LTO Tape SCSI]]
   * [[LTO Tape FC]]
   * [[LTO Tape SAS]]
+
+### Misc
+
+* [[Disable Lid Suspend]] - Don't suspend when the laptop lid is down.
+* [[Disable PC Speaker Beep]] - It can be annoying if you accidentally press a wrong command and your server at home beeps randomly.
 
 Dedicated Server
 ----------------
