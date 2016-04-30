@@ -121,7 +121,7 @@ This will enable it temporarily:
 sudo modprobe st
 ```
 
-However, we want to enable it on every boot. Check how to do so. On Ubuntu 14.04 just add `modprobe st` to `/etc/modules`.
+However, we want to enable it on every boot. Check how to do so. On Ubuntu 14.04 just add `st` on a line to `/etc/modules`.
 
 ## mtx Tapeinfo
 
