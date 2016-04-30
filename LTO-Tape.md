@@ -20,6 +20,8 @@ Most of all, LTO-3 and LTO-4 tapes and drives are very inexpensive, at $10-15 fo
 
 There's a reason some very important stuff is backed up to Tape. I'll use 4 TB drives to back up archived movies. I'll use tapes to back up family photos.
 
+And large cloud data providers such as Google or Amazon would be teetering on hard drive destruction without cheap tape backups. [Google once lost a significant portion of Gmail data](http://www.tested.com/tech/1926-why-google-uses-tape-to-back-up-all-your-emails/) from runaway bad code, but recovered everything just by picking out a tape from the shelf (with a robot arm).
+
 ### Is LTO Tape right for me?
 
 Notice that with each increasing LTO level, the minimum drive read speed increases as well. LTO-3 requires 40MB/s, while LTO-4 requires 100MB/s, and that's just uncompressed.
