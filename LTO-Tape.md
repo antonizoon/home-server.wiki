@@ -111,6 +111,18 @@ We will also want `pv` to view progress, and `mbuffer` to buffer the data before
 sudo apt-get install mtx mt-st pv mbuffer
 ```
 
+## Kernel Module
+
+You will need to set the kernel module `st` on boot before you will be able to detect tape drives.
+
+This will enable it temporarily:
+
+```
+sudo modprobe st
+```
+
+However, we want to enable it on every boot. Check how to do so. On Ubuntu 14.04 just add `modprobe st` to `/etc/modules`.
+
 ## mtx Tapeinfo
 
 We want to figure out specific information about the tape drive we're using, so let's run the following command to get a status report:
