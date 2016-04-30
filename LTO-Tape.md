@@ -22,13 +22,15 @@ There's a reason some very important stuff is backed up to Tape. I'll use 4 TB d
 
 And large cloud data providers such as Google or Amazon would be teetering on hard drive destruction without cheap tape backups. [Google once lost a significant portion of Gmail data](http://www.tested.com/tech/1926-why-google-uses-tape-to-back-up-all-your-emails/) from runaway bad code, but recovered everything just by picking out a tape from the shelf (with a robot arm).
 
-### Is LTO Tape right for me?
+### Read/Write Speeds
 
-Notice that with each increasing LTO level, the minimum drive read speed increases as well. LTO-3 requires 40MB/s, while LTO-4 requires 100MB/s, and that's just uncompressed.
+One of the big reasons that LTO drives are so expensive when sold new (but not used) is that these drives use probably some of the fastest motors ever developed, and read data at very high speeds.
 
-Modern 2TB SATAII Hard drives with PCI-E backplanes should easily satisfy this requirement, so make sure you have a good desktop that can keep things running efficiently.
+Notice that with each increasing LTO level, the minimum drive read/write speed increases as well. LTO-3 requires 40MB/s, while LTO-4 requires 100MB/s, and that's just uncompressed.
 
-You will also want around 4-8GBs of RAM for buffering 
+This can be mitigated by providing enough GBs of RAM for buffering, since RAM can write data very quickly. We recommend about 2-4GBs of RAM for LTO-3, and 4-8GBs for LTO-4.
+
+Any modern desktop computer with a PCI-E slot would easily work with LTO 3, 4, and 5. We do recommend ECC RAM for mission critical data (standard on Xeon server blades), which conducts checksum verification on the data stored inside the RAM itself: But for movies, text, and images, you can probably live without error checking.
 
 ### Data Migration
 
