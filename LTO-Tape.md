@@ -18,9 +18,9 @@ They survive drops and falls much better than 4TB hard drives. They're easy to s
 
 Most of all, LTO-3 and LTO-4 tapes and drives are very inexpensive, at $10-15 for a 400-800GB tape, and around $100 for a good used drive.
 
-There's a reason some very important stuff is backed up to Tape. I'll use 4 TB drives to back up archived movies. I'll use tapes to back up family photos.
+There's a reason some very important stuff is backed up to Tape. I'll use 4 TB drives or Blu-rays to back up archived movies. I'll use tapes to back up family photos.
 
-And large cloud data providers such as Google or Amazon would be teetering on hard drive destruction without cheap tape backups. [Google once lost a significant portion of Gmail data](http://www.tested.com/tech/1926-why-google-uses-tape-to-back-up-all-your-emails/) from runaway bad code, but recovered everything just by picking out a tape from the shelf (with a robot arm).
+And large cloud data providers such as Google or Amazon would be teetering on hard drive destruction without cheap tape backups. [Google once lost a significant portion of Gmail data](https://gmail.googleblog.com/2011/02/gmail-back-soon-for-everyone.html) from runaway bad code, but recovered everything just by picking out a tape from the shelf (with a robot arm).
 
 ### Read/Write Speeds
 
