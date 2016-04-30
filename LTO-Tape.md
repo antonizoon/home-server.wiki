@@ -1,24 +1,24 @@
-Tapes are dirt cheap, but the tape drives are expensive and require SAS... Thankfully, there are always server blades at Lion Surplus, so check those for LTO drives. 
+LTO Tapes are hands down the best and cheapest way to archive large amounts of data.
 
-Maybe the reason I didn't see any at Lion Surplus was because I wasn't examining the blades all that much. And in fact, I could be missing the blades that are actually giant tape libraries: as would be standard. If I see one of those blades, I should attempt to use my largest luggage to carry it over.
+Using LTO Tapes can be a bit of a challenge, but if you're willing to use some simple Linux commands you can do it. We've detailed the whole process of buying some tape drives and tapes, setting them up with a normal desktop with PCI-E (or better yet an ECC RAM Server), and how to actually write to the tapes.
 
-Maybe I could partner up with the Penn State Library? Also, maybe I could make a wikibook detailing how it all works?
-
-Target LTO-4, which has 800GB/1.4TB Compression, and is $20 per tape.
-
-Also LTO-3 would work nicely.
-
-Notice that used drives may be problematic, since these are devices that see a lot of use and mechanical wear. Make sure to use an LTO cleaning tape (i found one for free).
+It was a tremendous challenge to build this guide, but thankfully it won't be so hard for you once you read through the details below.
 
 ## Why use Tapes for Archival/Backup?
 
-You could take a hammer to a tape drive and rewind it on to a new tape. You'd lose what ever part got damaged but anything else would be salvageable.
-
-They survive drops and falls much better than 4TB hard drives. They're easy to send off site. LTO tapes are backwards compatible for 3 generations.
-
-There's a reason some very important stuff is backed up to Tape. I'll use 4 TB drives to back up archived movies. I'll use tapes to back up family photos.
+[Why a Tape Backup System is still popular](http://searchdatabackup.techtarget.com/video/Why-a-tape-backup-system-is-still-popular)
 
 https://youtu.be/RIDa2EobXqo
+
+LTO Tapes are beyond your ol' VHS tapes: they can last up to 30 years in a good air conditioned room, and within 5 years you'll probably upgrade two generations up in LTO once the drives get cheaper.
+
+You could take a hammer to a tape drive and rewind it on to a new tape. You'd lose what ever part got damaged but anything else would be salvageable.
+
+They survive drops and falls much better than 4TB hard drives. They're easy to send off site. LTO tapes are backwards compatible for 3 generations. 
+
+Most of all, LTO-3 and LTO-4 tapes and drives are very inexpensive, at $10-15 for a 400-800GB tape, and around $100 for a good used drive.
+
+There's a reason some very important stuff is backed up to Tape. I'll use 4 TB drives to back up archived movies. I'll use tapes to back up family photos.
 
 ### Is LTO Tape right for me?
 
@@ -26,7 +26,7 @@ Notice that with each increasing LTO level, the minimum drive read speed increas
 
 Modern 2TB SATAII Hard drives with PCI-E backplanes should easily satisfy this requirement, so make sure you have a good desktop that can keep things running efficiently.
 
-You will also want lots of RAM during the push.
+You will also want around 4-8GBs of RAM for buffering 
 
 ### Data Migration
 
@@ -34,7 +34,7 @@ One aspect to watch out for is obseletion.
 
 It's not hard to fight obseletion. Here's how you do it:
 
-1. **Don't use proprietary software/standards.** Stick to `tar`, which have been around forever and won't stop being supported on Linux, or on LTO-5 and up, `LVDS`. This way, you know what format your tapes used and you can recover a piece even if they are sliced up (not ideal, but try that with a hard drive).
+1. **Don't use proprietary software/standards.** Stick to `tar`, which have been around forever and won't stop being supported on Linux. Or on LTO-5 and up, use `LVDS`, which looks like a standard hard drive filesystem. This way, you know what format your tapes used and you can recover a piece even if they are sliced up (not ideal, but try that with a hard drive).
 2. **Migrate your old tapes if you're upgrading to a new Standard** -  You shouldn't be too worried about the coming of the next LTO standard. They have read backwards compatibility up to two generations back. In addition, an LTO tape one generation up can store 2 times the data, and 4 times for two generations up. Your old backups will just get smaller upon transfer.
 
 ## Alternatives
