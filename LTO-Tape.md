@@ -185,10 +185,12 @@ Before loading a new tape (at least for an HP LTO3 Drive), you need to run the f
 # mt -f /dev/nst0 stsetoptions scsi2logical
 ```
 
-Rewind the tape:
+If you've already written data to the tape, make sure to wind to the last written block, otherwise existing data could be lost. If this is a new tape, the drive will stay at 0.
+
+(Alternatively, if you are fine with overwriting the whole tape, you can start from the beginning.)
 
 ```
-# mt -f /dev/nst0 rewind
+# mt -f /dev/nst0 eod
 ```
 
 Figure out what block you are at:
@@ -205,11 +207,13 @@ Now send a folder to the tape drive using tar:
 # tar -cvf /dev/nst0 /path/to/dir
 ```
 
+However, even an LTO-3 tape drive requires 40-80MB/s of sustained RW speeds or it will undergo a "shoe shining" effect, where not enough data is being pushed to fill the LTO drive's buffer, and the head has to stop or rewind the tape to wait. This can cause serious wear to both tape and drive.
+
+Although today's hard drives are just barely able to push 50-80MB/s, there's a better method: buffer to RAM.
+
 ### Buffered Writes
 
-Notice that writing tons of small files may cause "shoe shining", where not enough data is being pushed to fill the LTO drive's buffer, and the head has to stop or rewind the tape to wait. This can cause serious wear to both tape and drive.
-
-Instead, a better method is to buffer the tar to at least 4GB (8GB for LTO 4) before pushing (of course, this means you need that much free space). 
+A better method is to buffer the data to 2-4GB RAM before pushing (of course, this means you need that much free RAM). 
 
 We also want to make checksums of the tar to ensure that everything went well.
 
@@ -221,7 +225,9 @@ In the following command, enter a name in `bkname="name-of-backup-YYYY-MM-DD"`, 
 bkname="external-backup-items_2016-02-25"; tobk="/mnt/extdisk/Backup" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 3G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
 ```
 
-Note that this will write a `tar` archive with a block size of `4096`, so don't forget it. Make sure to write this block size on your tape case, and append `-b 4096` to your future read tar commands:
+### Reading Tape Archives
+
+The command above will write a `tar` archive with a block size of `4096` (bs=256k), so don't forget it. Make sure to write this block size on your tape case, and append `-b 4096` to your future read tar commands:
 
 Here is a command to check the contents of the tape:
 
