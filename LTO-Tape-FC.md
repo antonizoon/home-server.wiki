@@ -1,5 +1,7 @@
 http://www.advancedaudiorentals.com/docs/4gbit_ug.pdf
 
+http://h10032.www1.hp.com/ctg/Manual/c01553976.pdf
+
 ## LSITool
 
 The first step is to check if your Fiber Channel card actually works and detects the drive.
@@ -10,9 +12,11 @@ https://www.thomas-krenn.com/de/wikiDE/images/4/44/Lsi_userguide_2006_20130528.p
 
 Make 
 
-### Direct Connect
+### Fiber Channel Topologies
 
-Direct Connect requires a crossover cable to make an active connection, one that connects the left to left and right to right.
+Direct connect requires the connection to be crossed over to match tx to tx and rx to rx on both ends. But no need to modify your cables: the card will do this automatically.
+
+Alternatively, you can put the drive on a switch, or daisy chain.
 
 http://www.windowsnetworking.com/articles-tutorials/netgeneral/Crash-Course-Storage-Area-Networking-Part6.html
 
