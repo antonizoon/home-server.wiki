@@ -25,3 +25,4 @@ http://www.windowsnetworking.com/articles-tutorials/netgeneral/Crash-Course-Stor
 * The Link is offline!
   * Make sure your FC cable is connected correctly and that your cables are actually good. Like an ethernet cable, if the connection is offline when it is plugged in, the cable itself is bad.
 * The tape drive is not responding to any commands! (returns no output)
+  * Make sure that there is a tape inside the drive before you run any commands. Apparently on Fibre Channel connections it doesn't like to work without a tape.
