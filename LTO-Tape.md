@@ -245,6 +245,12 @@ Here is a command to extract the data from the tape to a directory `/home/user/t
 tar -b 4096 -xvf /dev/nst0 /home/user/tapes/current-tape/
 ```
 
+And when in doubt, since it was piped in using `dd`, it should probably be piped out using it as well (drops in current directory).
+
+```
+dd if=/dev/nst0 bs=256k | tar xvBpf -
+```
+
 > **Tip:** If at all possible, have a primary hard drive where the OS can store the generated logs and programs (e.g. a small SSD), and keep your backup data on a separate hard drive. This way you can run this command from a directory on the primary hard drive, to reduce lag.
   
 > **Warning:** Mbuffer will take up 3GBs of RAM in the above example. If you have less than 3GBs of RAM, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
