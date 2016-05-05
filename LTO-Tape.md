@@ -229,27 +229,7 @@ In the following command, enter a name in `bkname="name-of-backup-YYYY-MM-DD"`, 
 bkname="external-backup-items_2016-02-25"; tobk="/mnt/extdisk/Backup" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 3G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
 ```
 
-### Reading Tape Archives
-
-The command above will write a `tar` archive with a block size of `4096` (bs=256k), so don't forget it. Make sure to write this block size on your tape case, and append `-b 4096` to your future read tar commands:
-
-Here is a command to check the contents of the tape:
-
-```
-tar -b 4096 -tvf /dev/nst0
-```
-
-Here is a command to extract the data from the tape to a directory `/home/user/tapes/current-tape/`:
-
-```
-tar -b 4096 -xvf /dev/nst0 /home/user/tapes/current-tape/
-```
-
-And when in doubt, since it was piped in using `dd`, it should probably be piped out using it as well (drops in current directory).
-
-```
-dd if=/dev/nst0 bs=256k | tar xvBpf -
-```
+The buffered writes command we used above will write a `tar` archive with a block size of (bs=256k), so don't forget it. Make sure to write this block size on your tape case, so you can use it later.
 
 > **Tip:** If at all possible, have a primary hard drive where the OS can store the generated logs and programs (e.g. a small SSD), and keep your backup data on a separate hard drive. This way you can run this command from a directory on the primary hard drive, to reduce lag.
   
@@ -257,15 +237,6 @@ dd if=/dev/nst0 bs=256k | tar xvBpf -
 
 * [Command Line Fu - Backup to LTO Tape with Progress, Checksums, and buffering](http://www.commandlinefu.com/commands/view/13582/backup-to-lto-tape-with-progress-checksums-and-buffering)
 * http://dampfnudel.blogspot.com/2007/10/tape-backups.html
-
-### Checking the contents of a tape
-
-You can then check what was written to the tape by rewinding, and then sequentially reading it off using tar.
-
-```
-# mt -f /dev/nst0 rewind
-# tar -xvf /dev/nst0 /path/to/dir
-```
 
 ### Tape Record Navigation
 
@@ -293,13 +264,18 @@ Go to the last written byte of the tape:
 
 > **Caution:** If you're appending a record to a previously written tape, make sure to wind to the last written byte of the tape (`eod`), or you will overwrite existing data.
 
-### Extracting the contents of a tape
+### Reading Tape Archives
 
-Now, using the previously mentioned `mt` navigation commands, wind to a record of your choice, and extract it to your hard drive.
+Since we piped in data using `dd`, we might as well pipe out data using it and the same block size (bs=256k) as well. Here's how you list all files in one section of the tape (navigate to your desired section first):
 
 ```
-# mt -f /dev/nst0 fsf 1
-# tar -xf /dev/nst0 /path/to/dest/
+dd if=/dev/nst0 bs=256k | tar tvBpf -
+```
+
+Once you know that this section is what you want, rewind (`mt -f /dev/nst0 bsfm 1`), and extract with the following command (drops in the current directory):
+
+```
+dd if=/dev/nst0 bs=256k | tar xvBpf -
 ```
 
 ### Ejecting the Tape
