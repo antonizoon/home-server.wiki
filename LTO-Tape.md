@@ -226,10 +226,14 @@ Here's a good one-liner (check the source link for more info about what it does)
 In the following command, enter a name in `bkname="name-of-backup-YYYY-MM-DD"`, then enter folders/files in `tobk="/home /var/www"` Make sure that if your folder names contains spaces, use single quotes `'` within: `tobk="'/mnt/extdisk/Disc 7/ISOs' /var/log"`. Finally, run it as root.
 
 ```
-bkname="external-backup-items_2016-02-25"; tobk="/mnt/extdisk/Backup" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 3G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
+bkname="001_external-backup-items_2016-02-25"; tobk="/mnt/extdisk/Backup" ; totalsize=$(du -csb $tobk | tail -1 | cut -f1) ; tar cvf - $tobk | tee >(sha512sum > $bkname.sha512) >(tar -tv > $bkname.lst) | mbuffer -m 3G -P 100% | pv -s $totalsize -w 100 | dd of=/dev/nst0 bs=256k
 ```
 
 The buffered writes command we used above will write a `tar` archive with a block size of (bs=256k), so don't forget it. Make sure to write this block size on your tape case, so you can use it later.
+
+> **Tip:** Make sure to put the resulting `.lst` and `.sha512` files into a small flash drive and/or CD-R alongside the LTO tape. (consider online storage as the third backup) It will be extremely helpful, if not crucial, to refer to these next time you have to extract data, so they need to be accessible.
+
+> **Tip:** Always number the `bkname` above, so this way you will know the order of the files on the tape. Also write down a sequential, numbered list of each record you've pushed to the tape (the plastic case usually has a notepad). That way you'll be able to figure out which record to access by that same index number.
 
 > **Tip:** If at all possible, have a primary hard drive where the OS can store the generated logs and programs (e.g. a small SSD), and keep your backup data on a separate hard drive. This way you can run this command from a directory on the primary hard drive, to reduce lag.
   
@@ -239,8 +243,6 @@ The buffered writes command we used above will write a `tar` archive with a bloc
 * http://dampfnudel.blogspot.com/2007/10/tape-backups.html
 
 ### Tape Record Navigation
-
-> **Tip:** Always write down a sequential, numbered list of each record you've pushed to the tape (the plastic case usually has a notepad). That way you'll be able to figure out which record to access by index number.
 
 Once you have multiple records on the tape, you can navigate between them using the following commands:
 
