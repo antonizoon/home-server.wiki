@@ -4,6 +4,8 @@ Using LTO Tapes can be a bit of a challenge, but if you're willing to use some s
 
 It was a tremendous challenge to build this guide, but thankfully it won't be so hard for you once you read through the details below.
 
+How tapes work: https://books.google.com/books?id=rGjkBQAAQBAJ&lpg=PA76&ots=DHpi1-f7K1&dq=decompress%20before%20lto%20tape&pg=PA75#v=onepage&q=decompress%20before%20lto%20tape&f=false
+
 ## Why use Tapes for Archival/Backup?
 
 [Why a Tape Backup System is still popular](http://searchdatabackup.techtarget.com/video/Why-a-tape-backup-system-is-still-popular)
