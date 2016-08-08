@@ -294,9 +294,7 @@ Finally, when you are finished with the tape, rewind and eject it with the follo
 
 ### Hardware Compression
 
-> **Note:** If you're having performance problems relating to data throughput not reaching 40MB/s (for LTO-3), hardware compression doesn't help, as it could cause the throughput required to increase to 80MB/s at most.
-
-The LTO Drives support very fast hardware compression algorithms, burned into the chips of the tape drive. This way, you don't have to compress your data before putting it in the drive, the drive will do it for you. You also don't have to decompress.
+The LTO Drives support basic, but very fast hardware compression algorithms, burned into the chips of the tape drive. This way, if you have tons of text logs to push, you don't have to compress your data before putting it in the drive, the drive will do it for you. You also don't have to decompress afterwards.
 
 For the most part, the LTO drive has compression on by default, but if it is off for some reason, run the following commands to enable them.
 
@@ -314,7 +312,23 @@ Enable compression for all writes by default:
 
 Note that only some kinds of data will compress well enough for 2:1 compression ratio (as they advertise to transform 400GB to 800GB). This includes text, logs, documents, etc. 
 
-Since images and video are already compressed, further compression is much less effective.
+Since images (jpg, png) and video (mp4, mpeg) are already compressed, further compression is much less effective. In fact, due to the primitive compression algorithm used, [it might even make compressed data bigger, at 15% loss ](https://forums.veeam.com/tape-f29/lto6-capacity-t26331.html#p137077). 
+
+As a result, you might want to consider disabling hardware compression whenever you're storing such data, or using your own software compression: `gz` or `xz` algorithms (with pigz or parallel xz for speed, modern CPUs should handle it fine). Before you use these, make sure to turn compression off:
+
+Disable compression until drive is turned off:
+
+```
+# mt -f /dev/nst0 compression 1
+```
+
+Disable compression for all writes by default:
+
+```
+# mt -f /dev/nst0 defcompression 1
+```
+
+> **Note:** I'm not sure if a tape has to be decompressed to be read?
 
 ### Sources
 
