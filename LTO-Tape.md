@@ -319,13 +319,13 @@ As a result, you might want to consider disabling hardware compression whenever 
 Disable compression until drive is turned off:
 
 ```
-# mt -f /dev/nst0 compression 1
+# mt -f /dev/nst0 compression 0
 ```
 
 Disable compression for all writes by default:
 
 ```
-# mt -f /dev/nst0 defcompression 1
+# mt -f /dev/nst0 defcompression -1
 ```
 
 > **Note:** I'm not sure if a tape has to be decompressed to be read?
