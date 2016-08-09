@@ -328,7 +328,9 @@ Disable compression for all writes by default:
 # mt -f /dev/nst0 defcompression -1
 ```
 
-> **Note:** I'm not sure if a tape has to be decompressed to be read?
+Notice that the tape drive can automatically detect HW compressed data on an existing tape and automatically enable it. Thus, if you aren't using a fresh tape, you'll need to relabel it accordingly.
+
+https://wiki.zmanda.com/index.php/Hardware_compression
 
 ### Sources
 
