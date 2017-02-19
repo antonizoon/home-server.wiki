@@ -241,6 +241,8 @@ The buffered writes command we used above will write a `tar` archive with a bloc
   
 > **Warning:** Mbuffer will take up 3GBs of RAM in the above example. If you have less than 3GBs of RAM, performance will actually suffer, not improve. Reduce the buffer size to fit your RAM amount: or buy more RAM.
 
+> **Tip:** If the data you want to push is already in `.tar` format (no compression), replace `tar cvf - $tobk` with `cat $tobk`. If the data is in `.tar.gz` format (gzip compression), replace with `zcat $tobk`. If the data is in `.tar.xz`, use `xzcat $tobk`, and for `.tar.bz2` use `bz2cat $tobk`. 
+
 * [Command Line Fu - Backup to LTO Tape with Progress, Checksums, and buffering](http://www.commandlinefu.com/commands/view/13582/backup-to-lto-tape-with-progress-checksums-and-buffering)
 * http://dampfnudel.blogspot.com/2007/10/tape-backups.html
 
