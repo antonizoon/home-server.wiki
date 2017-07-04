@@ -1,3 +1,5 @@
+![hotlink test](https://wiki.bibanon.org/images/1/1e/BA_Logo_mini_184px.png)
+
 **FTP** is the File Transfer Protocol, a longtime method of transferring files across the internet with directory management.
 
 However, it can be a bit difficult to set up, and read-only access is strongly recommended.
